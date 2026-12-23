@@ -1,22 +1,23 @@
 class Solution {
-    public List<List<Integer>> combinationSum(int[] coins, int amount) {
-        List<Integer> ll = new ArrayList<>();
+    public List<List<Integer>> combinationSum(int[] candidates, int target) {
+        ArrayList<Integer>ll=new ArrayList<>();
         List<List<Integer>>ans=new ArrayList<>();
-       combination(coins,amount,ll,0,ans);
-       return ans;
+         sub(candidates,target,0,ll,ans);
+         return ans;
     }
-    static void combination(int coins[],int amount, List<Integer> ll,int idx, List<List<Integer>>ans) {
-        if(amount==0){
+    static void sub(int[] candidates,int target,int idx, ArrayList<Integer>ll, List<List<Integer>>ans){
+        
+        if(target==0){
             ans.add(new ArrayList<>(ll));
             return;
         }
-        for (int i = idx; i < coins.length; i++) {
-            if (amount >= coins[i]) {
-                ll.add(coins[i]);
-               combination(coins, amount - coins[i],ll,i,ans);
-               //backtrack
-               ll.remove(ll.size()-1);
-            }
+        if(target<0){
+            return;
         }
+         for(int i=idx;i<candidates.length;i++){
+            ll.add(candidates[i]);
+            sub(candidates,target-candidates[i],i,ll,ans);
+            ll.remove(ll.size()-1);
+         }
     }
 }
